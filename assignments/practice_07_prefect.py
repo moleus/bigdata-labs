@@ -1,7 +1,6 @@
 # Практика 7: Оркестрация DataOps пайплайнов в Prefect
 from prefect import flow, task
 import polars as pl
-from scipy.stats import ks_2samp
 
 
 @task

@@ -41,7 +41,7 @@ def run_optimization(n_trials: int = 30, seed: int = 42) -> optuna.Study:
     study: optuna.Study = optuna.create_study(direction="minimize", sampler=sampler)
     
     # Запустите оптимизацию study.optimize на n_trials итераций.
-    ...
+    study.optimize(objective, n_trials=n_trials)
     return study
 
 
