@@ -23,13 +23,13 @@ def heavy_academic_function(
 # Обязательно указываем тип optuna.Trial для корректной верификации mypy
 def objective(trial: optuna.Trial) -> float:
     # 1. Настройте непрерывное пространство поиска float для x и y от -10.0 до 10.0
-    x: float = 0.0
-    y: float = 0.0
+    x: float = trial.suggest_float("x", -10.0, 10.0)
+    y: float = trial.suggest_float("y", -10.0, 10.0)
     # 2. Настройте lr в логарифмической шкале (log=True) от 1e-5 до 1e-1
-    lr: float = 1e-2
+    lr: float = trial.suggest_float("lr", 1e-5, 1e-1, log=True)
     # 3. Добавьте две шумовые координаты noise_1, noise_2 от -10.0 до 10.0
-    noise_1: float = 0.0
-    noise_2: float = 0.0
+    noise_1: float = trial.suggest_float("noise_1", -10.0, 10.0)
+    noise_2: float = trial.suggest_float("noise_2", -10.0, 10.0)
 
     return heavy_academic_function(x, y, lr, noise_1, noise_2)
 
